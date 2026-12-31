@@ -1,6 +1,6 @@
-# Asima OS Cosmic: the Rust UI apps (D87). Services and engine are Rust (services/); the apps move
-# from the temporary Qt/QML tree (apps/) to Rust, one app at a time, with the same look (Asima UI),
-# the same desktop files/icons and the same service contracts (apps/DESIGN.md).
+# Asima OS Cosmic: the Rust UI apps (D87). Services and engine are Rust (services/); every OS app
+# is Rust in this workspace (apps-rust/), with the same look (Asima UI), the same desktop
+# files/icons and the same service contracts (apps/DESIGN.md).
 [workspace]
 resolver = "2"
 members = ["crates/asimaos-ui", "crates/asimaos-updater", "crates/asimaos-setup", "crates/asimaos-fb", "crates/asimaos-rescue", "crates/asimaos-polkit-agent", "crates/asimaos-installer", "crates/asimaos-gaming", "crates/asimaos-appcenter", "crates/asimaos-setup-asima", "crates/asimaos-manager"]

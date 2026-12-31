@@ -13,7 +13,7 @@ cd "$(dirname "${SELF}")"
 describe() {
     case $1 in
         services)      echo "each system service end to end, and each app against its service" ;;
-        lint)          echo "the services' formatting and Clippy" ;;
+        lint)          echo "the services' and Rust apps' formatting and Clippy" ;;
         screenshots)   echo "every app screen rendered, light and dark" ;;
         e2e)           echo "the installer end to end, in dry-run mode (needs an OS build)" ;;
         vm)            echo "the disk image in a VM: start, checks, restart" ;;

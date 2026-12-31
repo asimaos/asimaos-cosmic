@@ -35,13 +35,13 @@ separate behind the app, so a change to one service never touches another.
 | Privileged work | **Separate services behind the current apps** (Rust, zbus, polkit; `services/`): `asimaos-updaterd`, `asimaos-maintenanced`, `asimaos-managerd`, `asimaos-gamingd`, plus `asimaos-faced` for face sign-in. They share `asimaos-svc` (polkit checks, system paths, snapshots, ending after five quiet minutes) and `asimaos-update` (the update format and the start menu) | Built and tested on a private D-Bus bus. GUIs never run as root; every privileged action is a D-Bus call authorised by polkit for the caller. Status comes back as one JSON string, so the GUIs read it straight into their pages. The D69 app re-cut kept the system services split, so a change to one service never touches another. |
 | Build | `builder/apps-build.sh` (rootless container, pinned snapshot) | Same toolchain as the OS image; no sudo. Cosmic also builds `apps-rust/` into `build/apps-rust/` with `cargo`. |
 
-The desktop keeps KDE's standard look (D48). Asima UI is the apps' own design system: Asima blue
-(D17), following Plasma's light/dark setting.
+The desktop keeps COSMIC's standard look (D48). Asima UI is the apps' own design system: Asima blue
+(D17), following COSMIC's light/dark setting.
 
 ## Design principles
 
 1. **Plain words first.** "Go back to this version", not "Set default boot entry". Technical detail goes in subtitles and tooltips.
-2. **One owner per setting.** Every setting has exactly one owner: a daemon or Plasma. An Asima OS app changes it only through that owner's own interface (the power mode through power-profiles-daemon, just like Plasma's battery applet; the keyboard light through UPower), never by keeping a copy. Where Plasma has the full settings page (display layout, network, sleep timers), the app links there.
+2. **One owner per setting.** Every setting has exactly one owner: a daemon or the desktop. An Asima OS app changes it only through that owner's own interface (the power mode through power-profiles-daemon, like the desktop's own power settings; the keyboard light through UPower), never by keeping a copy. Where the desktop has the full settings page (display layout, network, sleep timers), the app links there.
 3. **Similar jobs together in one app (D57, D69).** Each app looks after one area (updates, this computer and its system, set-ups, gaming or software); a new feature goes into the app that already does similar work, and a new app comes only for a new kind of job.
 4. **Calm by default.** A healthy system looks healthy: green status, little text. Colour is reserved for state (ok, warning, error) and for the one primary action on a screen.
 5. **Every action gives feedback.** Progress for anything slower than ~100 ms, a toast when done, a clear error with a next step when not.
@@ -52,7 +52,7 @@ The desktop keeps KDE's standard look (D48). Asima UI is the apps' own design sy
 
 ## Asima UI
 
-### Tokens (`ui/Theme.qml`)
+### Tokens (`asimaos-ui` in `apps-rust/crates/asimaos-ui`)
 
 | Group | Values |
 | --- | --- |
@@ -65,9 +65,9 @@ The desktop keeps KDE's standard look (D48). Asima UI is the apps' own design sy
 | Shape | radius 8 / 10 (controls) / 16 (cards) / 22 (heroes, dialogs) |
 | Motion | 120 ms (hover), 200 ms (state), 360 ms (enter); ease-out cubic |
 
-Light/dark follows Plasma's colour scheme automatically (`Theme.mode = "system"`).
+Light/dark follows COSMIC's colour scheme automatically.
 
-**App icons** (`ui/assets/make-app-icons.py`): every Asima OS app has a white symbol on the Asima Blue tile of the Asima OS mark: Updater (an update arriving), Asima OS Manager (settings sliders), Asima Setup (a wrench and setup symbol), App Center (software shelves), Gaming (a game controller) and Rescue (a recovery shield). The installer and update files keep the mark itself, which is also the OS logo (`LOGO=asimaos`).
+**App icons** (`apps/assets/make-app-icons.py`): every Asima OS app has a white symbol on the Asima Blue tile of the Asima OS mark: Updater (an update arriving), Asima OS Manager (settings sliders), Asima Setup (a wrench and setup symbol), App Center (software shelves), Gaming (a game controller) and Rescue (a recovery shield). The installer and update files keep the mark itself, which is also the OS logo (`LOGO=asimaos`).
 
 ### Components
 
@@ -233,13 +233,13 @@ The service owns the camera (frames through `v4l2-ctl`) and the faceprints (`/va
 
 ### The Asima OS password dialog (`asimaos-polkit-agent`, D37)
 
-The session's polkit agent, in place of KDE's (a drop-in on `plasma-polkit-agent.service`; when
-polkit refuses its registration it starts KDE's agent instead, and when it keeps failing systemd
-starts KDE's agent through `asimaos-polkit-agent-fallback.service`). It shows the app's message, the
-account that approves (a choice when there are several administrators), the password box, and a
-**Fingerprint** and a **Face** button when `AdminMethods` lists them. A button asks `AdminToken`;
-the token goes to polkit's helper in place of the password. Wrong answers start a fresh try. Built
-with polkit-qt6; screenshot states: `dialog`, `dialog:fingerprint`, `dialog:error`.
+COSMIC has no polkit agent of its own, so the session's polkit agent is Asima OS's Rust dialog
+(`apps-rust/crates/asimaos-polkit-agent/`, enabled as `asimaos-polkit-agent.service`). It shows
+the app's message, the account that approves (a choice when there are several administrators), the
+password box, and a **Fingerprint** and a **Face** button when `AdminMethods` lists them. A button
+asks `AdminToken`; the token goes to polkit's helper in place of the password. Wrong answers start
+a fresh try. Built in Rust with iced; screenshot states: `dialog`, `dialog:fingerprint`,
+`dialog:error`.
 
 ## Asima Gaming
 

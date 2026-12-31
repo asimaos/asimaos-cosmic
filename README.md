@@ -110,9 +110,9 @@ Every screen, in light and dark: `./builder/apps-build.sh screenshots`.
   `os/outdated/`; mirrored in the Internet Archive item
   [`asimaos`](https://archive.org/details/asimaos). The `2027.01.02` migration files are under
   `os/outdated/`.
-- **Documentation on the release hosts:** the project README at the root, this product README at
-  `os/kde/README.md`, the Cosmic product README at `os/cosmic/README.md` and the Asima Hub product
-  README at `applications/asimaoshub/README.md`.
+- **Documentation on the release hosts:** the project README at the root, the Asima OS (KDE)
+  product README at `os/kde/README.md`, this product README at `os/cosmic/README.md` and the Asima
+  Hub product README at `applications/asimaoshub/README.md`.
 
 ## Build and try it
 
@@ -151,7 +151,7 @@ asimaos-cosmic/
 ├── apps/                  the shared UI assets (icons, mark) and DESIGN.md
 ├── engines/               asimaos-install, asimaos-repair and asimaos-rescue-engine starters
 ├── system/rootfs/         files added to the image: early mount, health, reset, disk guard, units
-├── docs/                  decisions, architecture, status, building, roadmap, guides, screenshots
+├── docs/                  architecture, status, building, screenshots
 ├── testbed/               the test tree: boot-test.py, run-qemu.sh, services/; see its TESTING.md
 └── build/                 build output, caches and keys (git-ignored)
 ```
@@ -173,7 +173,7 @@ kernel (`linux`, `nvidia-open`) and base, and its Qt apps with Rust services. Se
 | [Test guide](testbed/TESTING.md) | The tests: VM suites, services, keys and rules |
 | [Roadmap](https://github.com/asimaos/asimaos-kde/blob/main/docs/roadmap.md) | What comes next, open questions and planned parts |
 | [Guides](https://asimaos.pages.dev/guides/) | For people who use it: installing, the key approval, the recovery key, updates, Rescue, testing updates. Their source is in the [KDE repository's guides](https://github.com/asimaos/asimaos-kde/tree/main/docs/guides) |
-| [Changelog](https://github.com/asimaos/asimaos-cosmic/commits/main) | What each version changed |
+| [Changelog](https://github.com/asimaos/asimaos-kde/blob/main/CHANGELOG.md) | What each version changed |
 | [Contributing](CONTRIBUTING.md) | How to build, test and send changes |
 | [Credits](CREDITS.md) | The projects Asima OS is built from, and the help it had |
 | [How it is run](GOVERNANCE.md) | Who decides, how changes get in, how a version is released |
