@@ -1,0 +1,24 @@
+[package]
+name = "asimaos-polkit-agent"
+description = "Asima OS password dialog for Cosmic: the session's polkit agent, with fingerprint and face buttons (Rust app, D87)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "asimaos-polkit-agent"
+path = "src/main.rs"
+
+[dependencies]
+asimaos-ui = { path = "../asimaos-ui" }
+iced.workspace = true
+iced_core.workspace = true
+iced_tiny_skia.workspace = true
+iced_graphics.workspace = true
+iced_runtime.workspace = true
+image.workspace = true
+tokio.workspace = true
+zbus.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc = "0.2"

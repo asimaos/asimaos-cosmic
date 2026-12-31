@@ -1,0 +1,21 @@
+[package]
+name = "asimaos-installer"
+description = "Asima OS Installer for Cosmic: installs Asima OS from the live USB stick onto a whole disk (Rust app, D87)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "asimaos-installer"
+path = "src/main.rs"
+
+[dependencies]
+asimaos-ui = { path = "../asimaos-ui" }
+iced.workspace = true
+image.workspace = true
+futures = "0.3"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc = "0.2"

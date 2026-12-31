@@ -1,0 +1,22 @@
+[package]
+name = "asimaos-updater"
+description = "Asima Updater for Asima OS Cosmic: installs Asima OS update files (Rust app, D87)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "asimaos-updater"
+path = "src/main.rs"
+
+[dependencies]
+asimaos-ui = { path = "../asimaos-ui" }
+iced.workspace = true
+image.workspace = true
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+futures = "0.3"
+tokio.workspace = true
+zbus.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

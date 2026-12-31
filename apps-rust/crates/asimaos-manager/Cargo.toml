@@ -1,0 +1,20 @@
+[package]
+name = "asimaos-manager"
+description = "Asima OS Manager for Cosmic: this computer and its system in one app (Rust app, D87)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "asimaos-manager"
+path = "src/main.rs"
+
+[dependencies]
+asimaos-ui = { path = "../asimaos-ui" }
+iced.workspace = true
+image.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+zbus = { workspace = true, features = ["blocking-api"] }
+libc = "0.2"

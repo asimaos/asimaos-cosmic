@@ -1,0 +1,20 @@
+[package]
+name = "asimaos-setup"
+description = "Initial Setup for Asima OS Cosmic: the first start after an installation or reset (Rust app, D87)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "asimaos-setup"
+path = "src/main.rs"
+
+[dependencies]
+asimaos-ui = { path = "../asimaos-ui" }
+iced.workspace = true
+image.workspace = true
+futures = "0.3"
+tokio.workspace = true
+zbus.workspace = true
+serde.workspace = true
+serde_json.workspace = true
