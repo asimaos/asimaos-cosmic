@@ -235,7 +235,7 @@ fn download_step(
             "--retry",
             "1",
             "-A",
-            "AsimaAppCenter/0.1 (+https://github.com/asimaos/asimaos)",
+            "AsimaAppCenter/0.1 (+https://github.com/asimaos/asimaos-cosmic)",
             "-o",
             &part,
             &try_url,

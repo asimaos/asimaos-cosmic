@@ -5,7 +5,7 @@ use serde_json::Value;
 use std::process::{Command, Stdio};
 use std::time::SystemTime;
 
-const UA: &str = "AsimaAppCenter/0.1 (+https://github.com/asimaos/asimaos)";
+const UA: &str = "AsimaAppCenter/0.1 (+https://github.com/asimaos/asimaos-cosmic)";
 
 pub fn http_dir() -> String {
     format!("{}/http", crate::devtools::cache())

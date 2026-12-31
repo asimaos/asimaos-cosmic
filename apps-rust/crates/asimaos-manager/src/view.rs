@@ -3484,7 +3484,7 @@ fn security_page<'a>(app: &App, p: Palette) -> Element<'a, Message> {
         children.push(ui::banner(
             p,
             "Showing what this computer reports",
-            "Changes here need the Asima OS Manager service (asimaos-maintained), which isn't available on this computer.",
+            "Changes here need the Asima OS Manager service (asimaos-managerd), which isn't available on this computer.",
             "info",
         ));
     }
